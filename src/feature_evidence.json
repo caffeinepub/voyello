@@ -1,0 +1,91 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-implement-end-to-end-authenticated-user-flows-in-the-ui-using-the-existing-internet-identity-hook-including-login-logout-controls-in-the-app-layout-and-a-functional-profile-create-edit-experience-backed-by-the-canister-no-longer-a-placeholder-empty-state",
+      "featureTitle": "Implement end-to-end authenticated user flows in the UI using the existing Internet Identity hook, including login/logout controls in the app layout and a functional profile create/edit experience backed by the canister (no longer a placeholder empty state).",
+      "files": [
+        "frontend/src/components/auth/AuthControls.tsx",
+        "frontend/src/components/layout/AppLayout.tsx",
+        "frontend/src/features/profile/useProfile.ts",
+        "frontend/src/pages/ProfilePage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-15"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-convert-the-rides-page-from-an-informational-empty-state-into-fully-working-ride-offer-and-ride-discovery-flows-backed-by-the-canister-drivers-can-create-ride-offers-riders-can-browse-search-rides-riders-can-request-to-join-drivers-can-accept-reject-requests-and-the-ui-shows-ride-status-transitions",
+      "featureTitle": "Convert the Rides page from an informational empty state into fully working ride offer and ride discovery flows backed by the canister: drivers can create ride offers; riders can browse/search rides; riders can request to join; drivers can accept/reject requests; and the UI shows ride status transitions.",
+      "files": [
+        "frontend/src/features/rides/RideCard.tsx",
+        "frontend/src/features/rides/RideOfferForm.tsx",
+        "frontend/src/features/rides/RidesSearchBar.tsx",
+        "frontend/src/features/rides/types.ts",
+        "frontend/src/features/rides/useRides.ts",
+        "frontend/src/pages/RidesPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-16"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-update-the-home-page-so-it-no-longer-centers-on-the-greeting-demo-instead-make-it-an-entry-point-into-real-app-functionality-e-g-quick-actions-to-find-a-ride-offer-a-ride-and-summaries-relevant-to-the-signed-in-user-while-keeping-clear-loading-error-states",
+      "featureTitle": "Update the Home page so it no longer centers on the greeting demo; instead, make it an entry point into real app functionality (e.g., quick actions to find a ride / offer a ride, and summaries relevant to the signed-in user), while keeping clear loading/error states.",
+      "files": [
+        "frontend/src/features/greeting/GreetingCard.tsx",
+        "frontend/src/features/greeting/useGreeting.ts",
+        "frontend/src/pages/HomePage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-17"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-project-level-developer-documentation-so-the-project-can-be-run-locally-and-deployed-including-clear-step-by-step-commands-and-expected-urls",
+      "featureTitle": "Add project-level developer documentation so the project can be run locally and deployed, including clear step-by-step commands and expected URLs.",
+      "files": [
+        "frontend/README.md"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-18"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

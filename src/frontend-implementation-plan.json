@@ -1,0 +1,128 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Voyello frontend MVP flows (auth, profile, rides, home) backed by canister actor",
+  "requirements": [
+    {
+      "id": "REQ-15",
+      "summary": "Add authenticated UI flows with login/logout in layout and a real profile create/edit experience backed by the canister.",
+      "acceptanceCriteria": [
+        "The header/navigation area provides clear Login and Logout actions and indicates whether the user is authenticated.",
+        "When logged out, Profile page prompts the user to log in and does not show edit functionality.",
+        "When logged in, Profile page allows creating/updating the user profile and persists changes via backend calls, showing loading and error states in English.",
+        "No changes are made to frontend immutable hook files (e.g., frontend/src/hooks/useInternetIdentity.ts and frontend/src/hooks/useActor.ts)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/auth/AuthControls.tsx",
+          "operation": "create",
+          "description": "Create an auth control component using the existing Internet Identity hook to provide Login/Logout actions, show authenticated state, and clear React Query cache on logout per the authorization component guidance. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/layout/AppLayout.tsx",
+          "operation": "modify",
+          "description": "Wire AuthControls into the header area, and display a clear authenticated/unauthenticated indicator while keeping existing navigation. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/profile/useProfile.ts",
+          "operation": "create",
+          "description": "Add React Query hooks/mutations that call the actor methods for current profile load and profile save/update; ensure hooks respect actor availability and expose loading/error states in English. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/ProfilePage.tsx",
+          "operation": "modify",
+          "description": "Replace the placeholder empty state with a logged-out prompt and a logged-in profile create/edit form (name, location, user role) backed by canister calls, including loading/error states in English; avoid showing principal id and prefer profile name. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "summary": "Implement working ride offer creation and ride discovery UI flows (browse/search, join requests, accept/reject, and ride status lifecycle) backed by the canister actor.",
+      "acceptanceCriteria": [
+        "Rides page includes a working ride list populated from the backend, with clear empty/loading/error states in English.",
+        "A user can create a ride offer (origin, destination, date/time, seats available, preferences flags, notes) and see it appear in the list.",
+        "A user can request to join a ride and see request status reflected in the UI.",
+        "Ride owners can view incoming join requests for their rides and accept/reject them; the resulting ride/request status updates are reflected without a page reload.",
+        "Ride status lifecycle is visible in the UI and updates based on backend state changes."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/rides/types.ts",
+          "operation": "create",
+          "description": "Introduce frontend ride/join-request view models to support UI rendering for ride lifecycle and join request statuses, including mapping from canister-returned values to user-friendly English labels. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/rides/useRides.ts",
+          "operation": "create",
+          "description": "Add React Query hooks/mutations for ride lists (browse/search), ride offer creation, join requests, accept/reject, and ride status transitions, using the existing actor; ensure cache invalidation/updates happen without a page reload and expose loading/error states in English. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/rides/RideOfferForm.tsx",
+          "operation": "create",
+          "description": "Create a ride offer form UI (origin/start, waypoints, destination/end, date/time, seats available, price, preferences flags, notes) that submits via the canister-backed mutation and shows validation/loading/errors in English. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/rides/RidesSearchBar.tsx",
+          "operation": "create",
+          "description": "Create a lightweight browse/search UI for filtering rides (at minimum by start/end location text and optional date/time) that drives the ride list query state and shows empty/loading/error states in English. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/rides/RideCard.tsx",
+          "operation": "create",
+          "description": "Create a ride card component that renders route, departure time, seats, price, current ride status, and contextual actions (request to join; status actions for driver; accept/reject join requests when applicable) with optimistic or cache-updated UI. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/RidesPage.tsx",
+          "operation": "modify",
+          "description": "Replace the informational empty state with: (1) ride offer creation section for drivers, (2) browse/search + list for riders, (3) join request actions/status display, (4) driver tools to accept/reject requests and update ride lifecycle; include clear loading/empty/error states in English. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/backend.d.ts",
+          "operation": "modify",
+          "description": "Update the frontend actor type definitions as needed to match the Voyello MVP canister capabilities required for join request browsing/management and ride lifecycle UI (e.g., any additional return shapes needed for requests/status visibility). Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "summary": "Update Home page to focus on real app entry points and show authenticated user summaries with loading/empty/error states.",
+      "acceptanceCriteria": [
+        "Home page primary content links into real flows (Find a Ride / Offer a Ride / View My Rides) rather than the greeting connectivity demo.",
+        "If a user is authenticated, Home shows at least one real data-backed summary (e.g., upcoming rides or pending join requests) with loading/empty/error states.",
+        "If a user is not authenticated, Home encourages login with clear English copy and still allows browsing public ride listings if supported by backend policy."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Remove the greeting demo focus and replace with quick actions linking into existing routes (/rides and /profile) plus an authenticated summary section (e.g., your active rides and/or pending requests) powered by canister-backed queries with clear loading/empty/error states in English. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/greeting/GreetingCard.tsx",
+          "operation": "delete",
+          "description": "Remove the backend greeting demo UI component so the Home page no longer centers on the greeting connectivity demo."
+        },
+        {
+          "path": "frontend/src/features/greeting/useGreeting.ts",
+          "operation": "delete",
+          "description": "Remove the greeting demo query/mutation wrapper since it is no longer used by the Home page."
+        }
+      ]
+    },
+    {
+      "id": "REQ-18",
+      "summary": "Add developer documentation for running the project locally and accessing the app, focusing on frontend steps in this frontend-only plan.",
+      "acceptanceCriteria": [
+        "A README (or equivalent documentation file) exists in the repository root explaining: prerequisites, how to start a local IC replica, how to deploy canisters, how to run the frontend locally, and how to access the app in a browser.",
+        "Instructions use English, include exact commands, and include troubleshooting notes for common issues (e.g., missing env/config, canister IDs)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/README.md",
+          "operation": "create",
+          "description": "Create frontend-focused developer documentation in English with exact commands to install deps, run the frontend locally, expected local URLs, and troubleshooting notes (e.g., actor not initialized, missing canister IDs/config). Verify the component's usage instructions before implementing."
+        }
+      ]
+    }
+  ]
+}

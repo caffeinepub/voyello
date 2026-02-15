@@ -1,0 +1,118 @@
+{
+  "kind": "build_request",
+  "title": "Turn Voyello scaffold into a complete full-stack carpooling app (beyond the greeting demo)",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-14",
+      "text": "Replace the current single-purpose backend greeting demo with a real Voyello backend API and persistent canister state that supports the already-defined Voyello MVP features (authentication-backed profiles, ride offers, ride search/browse, join requests, and ride lifecycle).",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-8"
+        ],
+        "quotes": [
+          "i want u to make it a complete app which full stack development"
+        ]
+      },
+      "acceptanceCriteria": [
+        "backend/main.mo contains stable in-canister storage for core app entities needed by the existing Voyello MVP features (at minimum: user profile, ride offer, join request, and ride status lifecycle).",
+        "The canister exposes update/query methods required by the frontend flows (create/update profile; create/list/search rides; request to join; driver accept/reject; update ride status).",
+        "All methods enforce authorization using caller (e.g., only the ride owner can accept/reject requests or change ride status; users can only edit their own profile).",
+        "The canister builds successfully with the single-actor architecture (all Motoko logic in backend/main.mo)."
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "text": "Implement end-to-end authenticated user flows in the UI using the existing Internet Identity hook, including login/logout controls in the app layout and a functional profile create/edit experience backed by the canister (no longer a placeholder empty state).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-8"
+        ],
+        "quotes": [
+          "i want u to make it a complete app which full stack development"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The header/navigation area provides clear Login and Logout actions and indicates whether the user is authenticated.",
+        "When logged out, Profile page prompts the user to log in and does not show edit functionality.",
+        "When logged in, Profile page allows creating/updating the user profile and persists changes via backend calls, showing loading and error states in English.",
+        "No changes are made to frontend immutable hook files (e.g., frontend/src/hooks/useInternetIdentity.ts and frontend/src/hooks/useActor.ts)."
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "text": "Convert the Rides page from an informational empty state into fully working ride offer and ride discovery flows backed by the canister: drivers can create ride offers; riders can browse/search rides; riders can request to join; drivers can accept/reject requests; and the UI shows ride status transitions.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-8"
+        ],
+        "quotes": [
+          "i want u to make it a complete app which full stack development"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Rides page includes a working ride list populated from the backend, with clear empty/loading/error states in English.",
+        "A user can create a ride offer (origin, destination, date/time, seats available, preferences flags, notes) and see it appear in the list.",
+        "A user can request to join a ride and see request status reflected in the UI.",
+        "Ride owners can view incoming join requests for their rides and accept/reject them; the resulting ride/request status updates are reflected without a page reload.",
+        "Ride status lifecycle is visible in the UI and updates based on backend state changes."
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "text": "Update the Home page so it no longer centers on the greeting demo; instead, make it an entry point into real app functionality (e.g., quick actions to find a ride / offer a ride, and summaries relevant to the signed-in user), while keeping clear loading/error states.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-8"
+        ],
+        "quotes": [
+          "i want u to make it a complete app which full stack development"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Home page primary content links into real flows (Find a Ride / Offer a Ride / View My Rides) rather than the greeting connectivity demo.",
+        "If a user is authenticated, Home shows at least one real data-backed summary (e.g., upcoming rides or pending join requests) with loading/empty/error states.",
+        "If a user is not authenticated, Home encourages login with clear English copy and still allows browsing public ride listings if supported by backend policy."
+      ]
+    },
+    {
+      "id": "REQ-18",
+      "text": "Add project-level developer documentation so the project can be run locally and deployed, including clear step-by-step commands and expected URLs.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-4",
+          "msg-8"
+        ],
+        "quotes": [
+          "can u make a downloadable folder containing all files of this project in it and then explain how to run it",
+          "i want u to make it a complete app which full stack development"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A README (or equivalent documentation file) exists in the repository root explaining: prerequisites, how to start a local IC replica, how to deploy canisters, how to run the frontend locally, and how to access the app in a browser.",
+        "Instructions use English, include exact commands, and include troubleshooting notes for common issues (e.g., missing env/config, canister IDs)."
+      ]
+    }
+  ],
+  "constraints": [
+    "Respect the Internet Computer single-actor backend architecture; keep all Motoko logic in backend/main.mo.",
+    "Only introduce backend/migration.mo if a state upgrade is required by existing deployed stable state; otherwise do not add migrations.",
+    "Do not edit files under frontend immutablePaths (including frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, and frontend/src/components/ui). Compose existing UI components instead.",
+    "Use English for all user-facing text."
+  ],
+  "nonGoals": [
+    "Implement native iOS/Android binaries or App Store submission (this project remains a web app/PWA-style frontend).",
+    "Add third-party authentication providers beyond Internet Identity.",
+    "Add real-time communication features (WebSockets/chat/push notifications).",
+    "Integrate external databases or cloud services."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

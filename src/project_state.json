@@ -1,0 +1,217 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 7,
+  "summary": "Build Voyello: a community-driven, AI-powered carpooling mobile app (publishable to app stores) focused on verified users, smart route matching, transparent cost sharing, safety features, and sustainability/ESG analytics, with optional corporate/admin dashboards.",
+  "architectural_notes": [
+    "Cloud-based microservices architecture with REST API gateway.",
+    "Real-time GPS tracking service for live ride tracking.",
+    "ML/AI services for route analysis, matching optimization, and anomaly/fraud detection.",
+    "Secure payment integration for cost splitting and commissions.",
+    "Role-based dashboards: User/Driver/Admin/Corporate/Safety Command Center.",
+    "Project currently has no generated code/config; require initial scaffold (e.g., dfx.json/package.json and frontend/backend folders) before deployment can succeed."
+  ],
+  "known_issues": [
+    "Deployments are failing because the project directory is empty (no dfx.json/package.json/frontend/backend files found)."
+  ],
+  "isFixRequest": true,
+  "existing_features": [
+    {
+      "id": "feature-implement-authenticated-user-accounts-using-internet-identity-including-a-user-profile-flow-create-edit-with-role-support-rider-driver-corporate-admin-platform-admin-and-basic-profile-fields-needed-for-carpooling-name-optional-organization-school-contact-preferences-verification-status-trust-score-ratings",
+      "title": "Implement authenticated user accounts using Internet Identity, including a user profile flow (create/edit) with role support (rider, driver, corporate admin, platform admin) and basic profile fields needed for carpooling (name, optional organization/school, contact preferences, verification status, trust score, ratings).",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-core-carpooling-flows-1-drivers-can-create-ride-offers-with-origin-destination-text-based-date-time-seats-available-preferences-e-g-women-only-option-as-a-flag-and-notes-2-riders-can-search-browse-rides-and-request-to-join-3-drivers-can-accept-reject-join-requests-4-show-ride-status-lifecycle-draft-open-full-in-progress-completed-cancelled",
+      "title": "Build core carpooling flows: (1) drivers can create ride offers with origin/destination (text-based), date/time, seats available, preferences (e.g., women-only option as a flag), and notes; (2) riders can search/browse rides and request to join; (3) drivers can accept/reject join requests; (4) show ride status lifecycle (draft/open/full/in-progress/completed/cancelled).",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-route-matching-and-recommendation-engine-suitable-for-the-platform-constraints-match-riders-to-rides-using-configurable-heuristics-based-on-origin-destination-text-similarity-time-window-overlap-and-recurring-commute-patterns-e-g-weekday-schedules-saved-by-users-provide-recommended-rides-ranked-with-an-explanation-e-g-close-time-match-similar-destination",
+      "title": "Implement a route-matching and recommendation engine suitable for the platform constraints: match riders to rides using configurable heuristics based on origin/destination text similarity, time window overlap, and recurring commute patterns (e.g., weekday schedules saved by users). Provide recommended rides ranked with an explanation (e.g., “close time match”, “similar destination”).",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-verification-and-trust-features-support-verification-flags-identity-checked-organization-email-verified-a-rating-system-after-completed-rides-both-directions-and-a-computed-trust-score-derived-from-verification-ride-history-ratings-cancellations-display-trust-score-and-verification-badges-on-profiles-and-ride-cards",
+      "title": "Add verification and trust features: support verification flags (identity-checked, organization-email-verified), a rating system after completed rides (both directions), and a computed trust score derived from verification + ride history + ratings + cancellations. Display trust score and verification badges on profiles and ride cards.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-transparent-cost-splitting-for-rides-drivers-set-vehicle-fuel-efficiency-and-fuel-price-or-choose-presets-system-estimates-trip-cost-from-a-driver-provided-distance-value-calculates-per-seat-price-and-shows-a-transparent-breakdown-distance-fuel-used-fuel-cost-platform-commission-track-amount-owed-per-passenger-as-an-in-app-ledger-record-no-external-payment-processing",
+      "title": "Implement transparent cost splitting for rides: drivers set vehicle fuel efficiency and fuel price (or choose presets), system estimates trip cost from a driver-provided distance value, calculates per-seat price, and shows a transparent breakdown (distance, fuel used, fuel cost, platform commission). Track “amount owed” per passenger as an in-app ledger record (no external payment processing).",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-safety-and-risk-management-tooling-compatible-with-platform-constraints-provide-an-in-app-sos-action-that-records-an-incident-event-time-ride-reporter-description-a-ride-check-in-timeline-manual-checkpoints-that-participants-can-submit-and-an-incident-log-per-ride-compute-a-risk-score-per-user-ride-based-on-incidents-cancellations-low-ratings-and-unusual-patterns-rule-based-anomaly-detection",
+      "title": "Add safety and risk-management tooling compatible with platform constraints: provide an in-app SOS action that records an incident event (time, ride, reporter, description), a ride “check-in” timeline (manual checkpoints that participants can submit), and an incident log per ride. Compute a risk score per user/ride based on incidents, cancellations, low ratings, and unusual patterns (rule-based anomaly detection).",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-admin-and-corporate-dashboards-platform-admins-can-review-users-rides-incidents-and-flagged-risk-anomaly-events-corporate-admins-can-manage-an-organization-member-list-via-manual-invitations-view-commute-clustering-summaries-based-on-saved-recurring-commutes-and-see-basic-sustainability-analytics-for-their-org",
+      "title": "Create admin and corporate dashboards: platform admins can review users, rides, incidents, and flagged risk/anomaly events; corporate admins can manage an organization (member list via manual invitations), view commute clustering summaries (based on saved recurring commutes), and see basic sustainability analytics for their org.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-sustainability-metrics-estimate-co2-savings-per-shared-ride-using-a-configurable-emissions-factor-and-compute-per-user-and-per-organization-summaries-provide-a-downloadable-report-generated-client-side-as-a-file-for-a-selected-date-range",
+      "title": "Add sustainability metrics: estimate CO2 savings per shared ride using a configurable emissions factor and compute per-user and per-organization summaries. Provide a downloadable report (generated client-side as a file) for a selected date range.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-deliver-a-coherent-distinct-visual-theme-for-voyello-across-all-screens-colors-typography-spacing-components-using-tailwind-existing-ui-component-library-composition-optimized-for-mobile-first-responsiveness-and-pwa-like-navigation",
+      "title": "Deliver a coherent, distinct visual theme for Voyello across all screens (colors, typography, spacing, components) using Tailwind + existing UI component library composition, optimized for mobile-first responsiveness and PWA-like navigation.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-basic-app-readiness-features-for-distribution-as-a-web-app-clear-onboarding-empty-loading-error-states-basic-settings-screen-and-a-simple-legal-about-section-terms-placeholder-privacy-placeholder-with-english-user-facing-copy",
+      "title": "Implement basic app readiness features for distribution as a web app: clear onboarding, empty/loading/error states, basic settings screen, and a simple legal/about section (Terms placeholder, Privacy placeholder) with English user-facing copy.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-generate-a-complete-non-empty-internet-computer-project-scaffold-for-voyello-including-required-config-files-and-folders-so-the-project-can-build-and-deploy-successfully-e-g-include-dfx-json-backend-canister-entrypoint-frontend-app-entrypoint-and-package-manifests",
+      "title": "Generate a complete, non-empty Internet Computer project scaffold for Voyello including required config files and folders so the project can build and deploy successfully (e.g., include dfx.json, backend canister entrypoint, frontend app entrypoint, and package manifests).",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-include-a-minimal-working-end-to-end-flow-in-the-scaffold-that-demonstrates-frontend-backend-connectivity-the-frontend-can-call-at-least-one-backend-method-and-render-the-returned-data-with-clear-loading-and-error-states-in-english",
+      "title": "Include a minimal, working end-to-end flow in the scaffold that demonstrates frontend ↔ backend connectivity: the frontend can call at least one backend method and render the returned data with clear loading and error states in English.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-basic-navigation-structure-and-placeholder-pages-english-copy-for-the-voyello-mvp-so-the-app-is-usable-as-a-baseline-home-rides-profile-and-settings-terms-and-privacy-placeholders",
+      "title": "Add basic navigation structure and placeholder pages (English copy) for the Voyello MVP so the app is usable as a baseline: Home, Rides, Profile, and Settings (Terms and Privacy placeholders).",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-end-to-end-authenticated-user-flows-in-the-ui-using-the-existing-internet-identity-hook-including-login-logout-controls-in-the-app-layout-and-a-functional-profile-create-edit-experience-backed-by-the-canister-no-longer-a-placeholder-empty-state",
+      "title": "Implement end-to-end authenticated user flows in the UI using the existing Internet Identity hook, including login/logout controls in the app layout and a functional profile create/edit experience backed by the canister (no longer a placeholder empty state).",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-convert-the-rides-page-from-an-informational-empty-state-into-fully-working-ride-offer-and-ride-discovery-flows-backed-by-the-canister-drivers-can-create-ride-offers-riders-can-browse-search-rides-riders-can-request-to-join-drivers-can-accept-reject-requests-and-the-ui-shows-ride-status-transitions",
+      "title": "Convert the Rides page from an informational empty state into fully working ride offer and ride discovery flows backed by the canister: drivers can create ride offers; riders can browse/search rides; riders can request to join; drivers can accept/reject requests; and the UI shows ride status transitions.",
+      "reqIds": [
+        "REQ-16"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-home-page-so-it-no-longer-centers-on-the-greeting-demo-instead-make-it-an-entry-point-into-real-app-functionality-e-g-quick-actions-to-find-a-ride-offer-a-ride-and-summaries-relevant-to-the-signed-in-user-while-keeping-clear-loading-error-states",
+      "title": "Update the Home page so it no longer centers on the greeting demo; instead, make it an entry point into real app functionality (e.g., quick actions to find a ride / offer a ride, and summaries relevant to the signed-in user), while keeping clear loading/error states.",
+      "reqIds": [
+        "REQ-17"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-project-level-developer-documentation-so-the-project-can-be-run-locally-and-deployed-including-clear-step-by-step-commands-and-expected-urls",
+      "title": "Add project-level developer documentation so the project can be run locally and deployed, including clear step-by-step commands and expected URLs.",
+      "reqIds": [
+        "REQ-18"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Develop and publish Voyello mobile app (iOS/Android) suitable for App Store release, including core carpooling flows (offer seat, find/join ride, messaging/notifications, profiles).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "AI-based route matching: geospatial clustering, recurring commute detection, predictive demand forecasting, and dynamic route optimization.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Community verification & trust system: identity verification, corporate/college email verification, ratings/behavior tracking, and trust score algorithm.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Transparent cost splitting engine: distance-based fuel calculation, per-seat pricing, and commission management.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Safety & risk management features: live ride tracking, SOS alerts, incident logs/ride replay, risk scoring, and AI-powered fraud/anomaly detection.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Corporate/ESG integration: enterprise carpool management, employee clustering, carbon reduction analytics, downloadable sustainability reports, and parking optimization insights.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Generate a simplified initial Voyello MVP codebase scaffold (frontend + backend + required config files) so there is a deployable, non-empty project baseline.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Complete full-stack development to turn the Voyello MVP scaffold into a complete, end-to-end app (frontend + backend) with production-ready core flows and app-store/web distribution readiness.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Replace the current single-purpose backend greeting demo with a real Voyello backend API and persistent canister state that supports the already-defined Voyello MVP features (authentication-backed profiles, ride offers, ride search/browse, join requests, and ride lifecycle).",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Voyello",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

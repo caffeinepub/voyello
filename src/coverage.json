@@ -1,0 +1,124 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-15T18:44:15.938Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 5,
+    "implemented": 4,
+    "items": [
+      {
+        "id": "REQ-14",
+        "summary": "Replace the current single-purpose backend greeting demo with a real Voyello backend API and persistent canister state that supports the already-defined Voyello MVP features (authentication-backed profiles, ride offers, ride search/browse, join requests, and ride lifecycle).",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-15",
+        "summary": "Implement end-to-end authenticated user flows in the UI using the existing Internet Identity hook, including login/logout controls in the app layout and a functional profile create/edit experience backed by the canister (no longer a placeholder empty state).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/auth/AuthControls.tsx",
+          "frontend/src/components/layout/AppLayout.tsx",
+          "frontend/src/features/profile/useProfile.ts",
+          "frontend/src/pages/ProfilePage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/auth/AuthControls.tsx",
+          "frontend/src/components/layout/AppLayout.tsx",
+          "frontend/src/features/profile/useProfile.ts",
+          "frontend/src/pages/ProfilePage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-16",
+        "summary": "Convert the Rides page from an informational empty state into fully working ride offer and ride discovery flows backed by the canister: drivers can create ride offers; riders can browse/search rides; riders can request to join; drivers can accept/reject requests; and the UI shows ride status transitions.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/features/rides/types.ts",
+          "frontend/src/features/rides/useRides.ts",
+          "frontend/src/features/rides/RideOfferForm.tsx",
+          "frontend/src/features/rides/RidesSearchBar.tsx",
+          "frontend/src/features/rides/RideCard.tsx",
+          "frontend/src/pages/RidesPage.tsx",
+          "frontend/src/backend.d.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/features/rides/types.ts",
+          "frontend/src/features/rides/useRides.ts",
+          "frontend/src/features/rides/RideOfferForm.tsx",
+          "frontend/src/features/rides/RidesSearchBar.tsx",
+          "frontend/src/features/rides/RideCard.tsx",
+          "frontend/src/pages/RidesPage.tsx",
+          "frontend/src/backend.d.ts"
+        ]
+      },
+      {
+        "id": "REQ-17",
+        "summary": "Update the Home page so it no longer centers on the greeting demo; instead, make it an entry point into real app functionality (e.g., quick actions to find a ride / offer a ride, and summaries relevant to the signed-in user), while keeping clear loading/error states.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/HomePage.tsx",
+          "frontend/src/features/greeting/GreetingCard.tsx",
+          "frontend/src/features/greeting/useGreeting.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/HomePage.tsx",
+          "frontend/src/features/greeting/GreetingCard.tsx",
+          "frontend/src/features/greeting/useGreeting.ts"
+        ]
+      },
+      {
+        "id": "REQ-18",
+        "summary": "Add project-level developer documentation so the project can be run locally and deployed, including clear step-by-step commands and expected URLs.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/README.md"
+        ],
+        "matchedFiles": [
+          "frontend/README.md"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/authorization/MixinAuthorization.mo",
+    "backend/authorization/access-control.mo",
+    "backend/main.mo",
+    "build-request.json",
+    "build-template/README.md",
+    "caffeine.lock.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/README.md",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/components/auth/AuthControls.tsx",
+    "frontend/src/components/layout/AppLayout.tsx",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "frontend/src/features/greeting/GreetingCard.tsx",
+    "frontend/src/features/greeting/useGreeting.ts",
+    "frontend/src/features/profile/useProfile.ts",
+    "frontend/src/features/rides/RideCard.tsx",
+    "frontend/src/features/rides/RideOfferForm.tsx",
+    "frontend/src/features/rides/RidesSearchBar.tsx",
+    "frontend/src/features/rides/types.ts",
+    "frontend/src/features/rides/useRides.ts",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/pages/HomePage.tsx",
+    "frontend/src/pages/ProfilePage.tsx",
+    "frontend/src/pages/RidesPage.tsx",
+    "frontend/src/utils/urlParams.ts",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-15T18:44:15.935Z",
+  "summary": "The diff implements substantial frontend ride/profile flows and adds backend API scaffolding, but several acceptance criteria are not evidenced: backend stable persistent storage is not shown, driver join-request review UI is not evidenced, and project-level (root) developer docs are missing. The diff also changes an explicitly immutable frontend hook file and adds unrequested admin-token/access-control URL param utilities.",
+  "missing_requirements": [
+    {
+      "id": "REQ-14",
+      "requirement": "backend/main.mo must contain stable in-canister storage for core entities (user profile, ride offer, join request, ride status lifecycle) and support upgrades without losing state.",
+      "reason": "The diff shows in-memory `var`/`let` Maps and counters (e.g., `var nextRideId`, `let userProfiles = Map.empty...`) but no `stable` variables or upgrade hooks are evidenced; therefore persistent stable storage is not demonstrated.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "requirement": "Ride owners can view incoming join requests for their rides and accept/reject them; UI reflects updates without reload.",
+      "reason": "Backend hooks for accept/reject exist, but the provided UI evidence is truncated and does not show any component/state that lists incoming join requests for a driver and provides accept/reject controls.",
+      "evidence": [
+        "frontend/src/features/rides/useRides.ts",
+        "frontend/src/features/rides/RideCard.tsx (truncated)",
+        "frontend/src/pages/RidesPage.tsx (truncated)"
+      ]
+    },
+    {
+      "id": "REQ-18",
+      "requirement": "Add repository-root developer documentation (README or equivalent) with prerequisites, local replica start, deploy steps, run frontend, URLs, and troubleshooting.",
+      "reason": "Documentation was added under `frontend/README.md`, but the requirement calls for a README (or equivalent) in the repository root; no root-level README is evidenced in the diff summary.",
+      "evidence": [
+        "frontend/README.md"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Modified an immutable frontend hook file (`frontend/src/hooks/useActor.ts`) to add admin token initialization and actor recreation behavior.",
+      "reason": "BuildRequest constraints explicitly forbid editing files under `frontend immutablePaths`, which includes `frontend/src/hooks/useActor.ts`. This change is therefore unrequested/invalid per constraints.",
+      "evidence": [
+        "frontend/src/hooks/useActor.ts"
+      ]
+    },
+    {
+      "description": "Introduced URL/session parameter utilities for extracting and persisting a `caffeineAdminToken` secret parameter and clearing it from the URL hash/session.",
+      "reason": "No requirement requests admin-token URL parameter handling; BuildRequest focuses on Internet Identity auth + carpooling flows, and explicitly disallows adding unrelated auth providers/features.",
+      "evidence": [
+        "frontend/src/utils/urlParams.ts",
+        "frontend/src/hooks/useActor.ts"
+      ]
+    },
+    {
+      "description": "Added/expanded access-control initialization via a secret token and `_initializeAccessControlWithSecret` call from the frontend actor setup.",
+      "reason": "The BuildRequest does not ask for an admin-token-based access control bootstrap mechanism; it only requires authorization via `caller` for app operations.",
+      "evidence": [
+        "frontend/src/hooks/useActor.ts",
+        "backend/main.mo (imports authorization/MixinAuthorization and AccessControl)"
+      ]
+    }
+  ],
+  "confidence": 0.68,
+  "changed_files": [
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/README.md",
+    "frontend/src/components/auth/AuthControls.tsx",
+    "frontend/src/components/layout/AppLayout.tsx",
+    "frontend/src/features/greeting/GreetingCard.tsx",
+    "frontend/src/features/greeting/useGreeting.ts",
+    "frontend/src/features/profile/useProfile.ts",
+    "frontend/src/features/rides/RideCard.tsx",
+    "frontend/src/features/rides/RideOfferForm.tsx",
+    "frontend/src/features/rides/RidesSearchBar.tsx",
+    "frontend/src/features/rides/types.ts",
+    "frontend/src/features/rides/useRides.ts",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/pages/HomePage.tsx",
+    "frontend/src/pages/ProfilePage.tsx",
+    "frontend/src/pages/RidesPage.tsx",
+    "frontend/src/utils/urlParams.ts",
+    "project_state.json"
+  ]
+}
