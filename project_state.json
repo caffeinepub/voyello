@@ -1,0 +1,148 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Voyello - India's Smart Community Commute Network with advanced AI features including recurring commute engine, ride pods, safety monitoring, transparent pricing, ESG integration, route optimization, corporate transport replacement, subscription model, predictive demand alerts, and hybrid mobility platform. Multiple dashboards required: admin, user, executive, financial, corporate, driver, safety/trust, and advanced AI for route clustering analysis.",
+  "architectural_notes": [
+    "Position as 'India's Smart Community Commute Network' not 'another Uber'",
+    "Build trust through community-based pools (society/college/company/women-only)",
+    "Focus on daily commute intelligence rather than on-demand ride-hailing",
+    "Target corporate transport replacement market (shuttle buses, cab reimbursements)",
+    "Implement subscription model (₹199/month unlimited) instead of per-ride commission",
+    "Integrate ESG reporting for corporate clients",
+    "Use AI for predictive demand forecasting and route optimization",
+    "Hybrid platform approach: carpool + EV + micro-mobility + parking",
+    "Emphasize transparent pricing (no surge) as competitive advantage",
+    "Safety features as primary differentiator in Indian market"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-update-the-footer-branding-text-in-the-applayout-component-from-powerbuild-by-caffeine-ai-to-avtech",
+      "title": "Update the footer branding text in the AppLayout component from 'powerbuild by caffeine.ai' to 'AVtech'",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "AI Recurring Commute Engine - detect patterns, auto-create weekly carpool groups, suggest Ride Pods, auto-lock commuter teams",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Ride Pods - society/college/company/women-only closed trust circles",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "AI Safety + Behavior Monitoring - route deviation alerts, driver risk score, night monitoring, silent SOS, audio-trigger emergency detection",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Hyper-Transparent Pricing - clear fuel split formula, visible commission, no surge pricing",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Sustainability & ESG Integration - carbon saved tracking, tree equivalent calculation, company ESG dashboard, monthly sustainability certificate",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Smart Route Optimization Engine - cluster commuters within 2-3km, dynamic seat reallocation, alternate pickup micro-hubs",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Corporate Transport Replacement Model - target shuttle bus/cab reimbursement companies, show 40% cost reduction",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Subscription Model - ₹199/month unlimited pooling, no commission per ride",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "AI Predictive Demand Alerts for Drivers - forecast high-demand routes and passenger searches",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Hybrid Model - combine carpool + EV pooling + micro-mobility + smart parking integration",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "Admin Dashboard - administrative control panel",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-12",
+      "summary": "User Dashboard - passenger interface and controls",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-13",
+      "summary": "Executive Dashboard - high-level business metrics and KPIs",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-14",
+      "summary": "Financial Dashboard - revenue, costs, and financial analytics",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-15",
+      "summary": "Corporate Dashboard - company-specific mobility insights and ESG reports",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-16",
+      "summary": "Driver Dashboard - driver interface, earnings, and ride management",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-17",
+      "summary": "Safety and Trust Dashboard - safety metrics, incident tracking, trust scores",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-18",
+      "summary": "Advanced AI Dashboard for Route Clustering Analysis - AI-driven route optimization and clustering visualization",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-19",
+      "summary": "Change branding from 'powerbuild by caffeine.ai' to 'AVtech'",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "projectName": "Voyello",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

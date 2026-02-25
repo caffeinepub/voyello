@@ -1,0 +1,34 @@
+{
+  "kind": "build_request",
+  "title": "Rebrand footer from 'powerbuild by caffeine.ai' to 'AVtech'",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Update the footer branding text in the AppLayout component from 'powerbuild by caffeine.ai' to 'AVtech'",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-last"
+        ],
+        "quotes": [
+          "can u upgrade it and change powerbuild by caffeine.ai to AVtech"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The footer displays 'AVtech' instead of 'powerbuild by caffeine.ai'",
+        "The branding change is visible on all pages that use the AppLayout component"
+      ]
+    }
+  ],
+  "constraints": [],
+  "nonGoals": [
+    "Changing any backend logic or data models",
+    "Modifying other branding elements beyond the footer text",
+    "Adding new features or functionality"
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}
