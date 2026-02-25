@@ -1,31 +1,118 @@
 {
   "kind": "build_request",
-  "title": "Rebrand footer from 'powerbuild by caffeine.ai' to 'AVtech'",
+  "title": "Homepage cleanup, theme toggle, footer, privacy page, and CTA buttons",
+  "projectName": "Voyello",
   "priority": "normal",
   "requirements": [
     {
       "id": "REQ-1",
-      "text": "Update the footer branding text in the AppLayout component from 'powerbuild by caffeine.ai' to 'AVtech'",
+      "text": "Remove the active rides section from the HomePage (frontend/src/pages/HomePage.tsx). The authenticated user's active rides list, its skeleton loading states, and any related imports or query calls should be stripped from the home page UI. The hero section and feature highlights should remain.",
       "target": "frontend",
       "source": {
         "messageIds": [
-          "msg-last"
+          "msg-12"
         ],
         "quotes": [
-          "can u upgrade it and change powerbuild by caffeine.ai to AVtech"
+          "remove active rides from home page interface"
         ]
       },
       "acceptanceCriteria": [
-        "The footer displays 'AVtech' instead of 'powerbuild by caffeine.ai'",
-        "The branding change is visible on all pages that use the AppLayout component"
+        "Active rides list is no longer rendered on the home page for any user",
+        "No broken imports or query calls remain after removal",
+        "Hero section and feature highlights are unaffected"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Add two prominent call-to-action buttons to the HomePage hero section: (1) an 'Download App' button styled with a download icon that links to a placeholder app store URL, and (2) a 'WhatsApp Bot' button with a WhatsApp icon that opens a WhatsApp chat link (e.g., https://wa.me/placeholder) in a new tab. Both buttons should be visually distinct and placed prominently in the hero area.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-12"
+        ],
+        "quotes": [
+          "add app download button and go to option for whatsapp bot button"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A 'Download App' button is visible in the hero section with a download/store icon",
+        "A 'WhatsApp Bot' button is visible in the hero section with a WhatsApp icon",
+        "Clicking 'WhatsApp Bot' opens a WhatsApp link in a new browser tab",
+        "Both buttons are clearly visible and styled consistently with the app theme"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Create a new dedicated Privacy & Legal page (frontend/src/pages/PrivacyLegalPage.tsx) containing sections for: Privacy Policy, Terms of Service, Data Security, Cookie Policy, and Legal Disclaimers. Register this page as a route (e.g., /privacy-legal) in frontend/src/App.tsx. Remove the legal information currently shown in the SettingsPage.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-12"
+        ],
+        "quotes": [
+          "separate page for privacy and legal web page"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A new /privacy-legal route is registered and navigable",
+        "The page contains clearly labelled sections: Privacy Policy, Terms of Service, Data Security, Cookie Policy, and Legal Disclaimers",
+        "Legal content is no longer duplicated in the SettingsPage",
+        "The page is linked from the footer"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Remove the Settings page and its route (/settings) from the application. Replace the settings navigation link in AppLayout (frontend/src/components/layout/AppLayout.tsx) and mobile bottom navigation with a dark/light theme toggle switch. The toggle should switch between the existing light and dark CSS theme variables defined in frontend/src/index.css, persisting the user's preference to localStorage.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-12"
+        ],
+        "quotes": [
+          "remove settings and add a switch to change between dark and light theme"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The /settings route and SettingsPage are removed",
+        "A theme toggle switch is visible in the header/navigation area",
+        "Toggling switches between light and dark themes using the existing CSS variables",
+        "Theme preference persists across page reloads via localStorage",
+        "Mobile bottom navigation no longer shows a Settings link"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Replace the current minimal footer in AppLayout (frontend/src/components/layout/AppLayout.tsx) with a comprehensive, multi-column footer containing the following sections: (1) Company — logo, tagline, and brief description of AVtech/Voyello; (2) Founders — names and roles of the founding team (use placeholder names if not specified); (3) Products — links to app features such as Rides, Ride Pods, and Commute Planner; (4) Social Media — icons and links for Twitter/X, LinkedIn, Instagram, and Facebook (use placeholder hrefs); (5) Contact Us — email and phone placeholder; (6) Customer Support — link to FAQ, Help Center, and Report an Issue; (7) Legal — links to Privacy & Legal page and Terms of Service. The footer should be fully responsive and visually cohesive with the app theme.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-12"
+        ],
+        "quotes": [
+          "add a proper footer which holds all the links like social media contact us customer support and info about products and company and its founders"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Footer has at minimum 5 distinct labelled sections: Company, Products, Social Media, Contact Us/Support, Legal",
+        "Founders section is present with placeholder names and roles",
+        "Social media icons are rendered and link to placeholder URLs",
+        "Privacy & Legal page is linked from the footer's Legal section",
+        "Footer is responsive and collapses gracefully on mobile screens",
+        "Footer replaces the previous single-line AVtech branding footer"
       ]
     }
   ],
-  "constraints": [],
+  "constraints": [
+    "Do not modify files listed in frontend.immutablePaths",
+    "Do not alter existing backend logic or data models",
+    "Preserve the AVtech branding within the new footer's Company section",
+    "Existing light/dark CSS variables in frontend/src/index.css must be reused for the theme toggle — do not introduce new color tokens"
+  ],
   "nonGoals": [
-    "Changing any backend logic or data models",
-    "Modifying other branding elements beyond the footer text",
-    "Adding new features or functionality"
+    "Building a real app store listing or live WhatsApp bot integration",
+    "Adding new backend endpoints or data persistence for theme preference beyond localStorage",
+    "Implementing a full FAQ or Help Center content — placeholder links are sufficient",
+    "Adding real founder profiles or company social media accounts"
   ],
   "imageRequirements": {
     "required": [],

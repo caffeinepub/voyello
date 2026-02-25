@@ -1,8 +1,8 @@
 {
   "frontend/src/config.ts": "Configuration loader that fetches environment settings and creates the backend actor with proper agent setup for both local and IC network environments.",
-  "frontend/src/App.tsx": "Root application component that sets up TanStack Router with routes for Home, Rides, Profile, and Settings pages, all wrapped in the AppLayout component.",
-  "frontend/src/components/layout/AppLayout.tsx": "Main layout component with header navigation, authentication controls, footer displaying AVtech branding, and mobile bottom navigation bar.",
-  "frontend/src/pages/HomePage.tsx": "Home page with welcome section, quick action buttons, authenticated user's active rides summary, and feature highlights.",
+  "frontend/src/App.tsx": "Root application component with TanStack Router setup for Home, Rides, Profile, and Privacy/Legal routes (Settings removed), all wrapped in AppLayout.",
+  "frontend/src/components/layout/AppLayout.tsx": "Main layout with header navigation (Home, Rides, Profile), ThemeToggle imported from the correct non-read-only path, AuthControls, the comprehensive Footer, and a mobile bottom nav bar.",
+  "frontend/src/pages/HomePage.tsx": "Home page with hero section (Find/Offer Ride CTAs, Download App button, WhatsApp Bot button), login prompt for unauthenticated users, and feature highlights grid — active rides section removed.",
   "frontend/src/pages/RidesPage.tsx": "Rides page with tabs for finding rides, offering rides, and viewing user's active rides with search and filtering.",
   "frontend/src/pages/ProfilePage.tsx": "Profile page with authentication check, profile creation/edit form using UserRole enum values, and account information display.",
   "frontend/src/pages/SettingsPage.tsx": "Settings page containing app preferences sections and legal information placeholders for Terms of Service, Privacy Policy, and Data Security with English copy.",
@@ -20,5 +20,9 @@
   "frontend/src/features/rides/RideOfferForm.tsx": "Form component for creating ride offers with route details, waypoints, departure time, seats, and pricing.",
   "frontend/src/features/rides/RidesSearchBar.tsx": "Search bar component for filtering rides by start and end locations.",
   "frontend/src/features/rides/RideCard.tsx": "Card component displaying ride details with contextual actions for riders (join request) and drivers (start/complete/cancel).",
-  "frontend/README.md": "Developer documentation with setup instructions, project structure, troubleshooting guide, and development commands."
+  "frontend/README.md": "Developer documentation with setup instructions, project structure, troubleshooting guide, and development commands.",
+  "frontend/src/components/ui/ThemeToggle.tsx": "Theme toggle component using a Switch with Sun/Moon icons that persists light/dark preference to localStorage and applies the 'dark' class to the document root.",
+  "frontend/src/components/layout/Footer.tsx": "Comprehensive multi-column footer with Company info, Founders, Products, Social Media icons, Contact Us, Customer Support, and Legal sections, plus caffeine.ai attribution.",
+  "frontend/src/pages/PrivacyLegalPage.tsx": "Dedicated Privacy & Legal page with five card sections: Privacy Policy, Terms of Service, Data Security, Cookie Policy, and Legal Disclaimers, each with detailed placeholder content and quick-navigation anchors.",
+  "frontend/src/components/ThemeToggle.tsx": "Theme toggle component (moved out of read-only ui/ directory) using a Switch with Sun/Moon icons that persists light/dark preference to localStorage and applies the 'dark' class to the document root."
 }

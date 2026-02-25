@@ -3,7 +3,7 @@ import AppLayout from './components/layout/AppLayout';
 import HomePage from './pages/HomePage';
 import RidesPage from './pages/RidesPage';
 import ProfilePage from './pages/ProfilePage';
-import SettingsPage from './pages/SettingsPage';
+import PrivacyLegalPage from './pages/PrivacyLegalPage';
 
 const rootRoute = createRootRoute({
     component: AppLayout
@@ -27,13 +27,13 @@ const profileRoute = createRoute({
     component: ProfilePage
 });
 
-const settingsRoute = createRoute({
+const privacyLegalRoute = createRoute({
     getParentRoute: () => rootRoute,
-    path: '/settings',
-    component: SettingsPage
+    path: '/privacy-legal',
+    component: PrivacyLegalPage
 });
 
-const routeTree = rootRoute.addChildren([indexRoute, ridesRoute, profileRoute, settingsRoute]);
+const routeTree = rootRoute.addChildren([indexRoute, ridesRoute, profileRoute, privacyLegalRoute]);
 
 const router = createRouter({ routeTree });
 

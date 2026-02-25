@@ -2,10 +2,10 @@
   "kind": "feature_evidence_report",
   "features": [
     {
-      "featureId": "feature-update-the-footer-branding-text-in-the-applayout-component-from-powerbuild-by-caffeine-ai-to-avtech",
-      "featureTitle": "Update the footer branding text in the AppLayout component from 'powerbuild by caffeine.ai' to 'AVtech'",
+      "featureId": "feature-remove-the-active-rides-section-from-the-homepage-frontend-src-pages-homepage-tsx-the-authenticated-user-s-active-rides-list-its-skeleton-loading-states-and-any-related-imports-or-query-calls-should-be-stripped-from-the-home-page-ui-the-hero-section-and-feature-highlights-should-remain",
+      "featureTitle": "Remove the active rides section from the HomePage (frontend/src/pages/HomePage.tsx). The authenticated user's active rides list, its skeleton loading states, and any related imports or query calls should be stripped from the home page UI. The hero section and feature highlights should remain.",
       "files": [
-        "frontend/src/components/layout/AppLayout.tsx"
+        "frontend/src/pages/HomePage.tsx"
       ],
       "components": [
         "core-infrastructure@1.0.2",
@@ -17,6 +17,87 @@
       ],
       "testIds": [
         "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-two-prominent-call-to-action-buttons-to-the-homepage-hero-section-1-an-download-app-button-styled-with-a-download-icon-that-links-to-a-placeholder-app-store-url-and-2-a-whatsapp-bot-button-with-a-whatsapp-icon-that-opens-a-whatsapp-chat-link-e-g-https-wa-me-placeholder-in-a-new-tab-both-buttons-should-be-visually-distinct-and-placed-prominently-in-the-hero-area",
+      "featureTitle": "Add two prominent call-to-action buttons to the HomePage hero section: (1) an 'Download App' button styled with a download icon that links to a placeholder app store URL, and (2) a 'WhatsApp Bot' button with a WhatsApp icon that opens a WhatsApp chat link (e.g., https://wa.me/placeholder) in a new tab. Both buttons should be visually distinct and placed prominently in the hero area.",
+      "files": [
+        "frontend/src/pages/HomePage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-new-dedicated-privacy-legal-page-frontend-src-pages-privacylegalpage-tsx-containing-sections-for-privacy-policy-terms-of-service-data-security-cookie-policy-and-legal-disclaimers-register-this-page-as-a-route-e-g-privacy-legal-in-frontend-src-app-tsx-remove-the-legal-information-currently-shown-in-the-settingspage",
+      "featureTitle": "Create a new dedicated Privacy & Legal page (frontend/src/pages/PrivacyLegalPage.tsx) containing sections for: Privacy Policy, Terms of Service, Data Security, Cookie Policy, and Legal Disclaimers. Register this page as a route (e.g., /privacy-legal) in frontend/src/App.tsx. Remove the legal information currently shown in the SettingsPage.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/PrivacyLegalPage.tsx",
+        "frontend/src/pages/SettingsPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-remove-the-settings-page-and-its-route-settings-from-the-application-replace-the-settings-navigation-link-in-applayout-frontend-src-components-layout-applayout-tsx-and-mobile-bottom-navigation-with-a-dark-light-theme-toggle-switch-the-toggle-should-switch-between-the-existing-light-and-dark-css-theme-variables-defined-in-frontend-src-index-css-persisting-the-user-s-preference-to-localstorage",
+      "featureTitle": "Remove the Settings page and its route (/settings) from the application. Replace the settings navigation link in AppLayout (frontend/src/components/layout/AppLayout.tsx) and mobile bottom navigation with a dark/light theme toggle switch. The toggle should switch between the existing light and dark CSS theme variables defined in frontend/src/index.css, persisting the user's preference to localStorage.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/layout/AppLayout.tsx",
+        "frontend/src/pages/SettingsPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-replace-the-current-minimal-footer-in-applayout-frontend-src-components-layout-applayout-tsx-with-a-comprehensive-multi-column-footer-containing-the-following-sections-1-company-logo-tagline-and-brief-description-of-avtech-voyello-2-founders-names-and-roles-of-the-founding-team-use-placeholder-names-if-not-specified-3-products-links-to-app-features-such-as-rides-ride-pods-and-commute-planner-4-social-media-icons-and-links-for-twitter-x-linkedin-instagram-and-facebook-use-placeholder-hrefs-5-contact-us-email-and-phone-placeholder-6-customer-support-link-to-faq-help-center-and-report-an-issue-7-legal-links-to-privacy-legal-page-and-terms-of-service-the-footer-should-be-fully-responsive-and-visually-cohesive-with-the-app-theme",
+      "featureTitle": "Replace the current minimal footer in AppLayout (frontend/src/components/layout/AppLayout.tsx) with a comprehensive, multi-column footer containing the following sections: (1) Company — logo, tagline, and brief description of AVtech/Voyello; (2) Founders — names and roles of the founding team (use placeholder names if not specified); (3) Products — links to app features such as Rides, Ride Pods, and Commute Planner; (4) Social Media — icons and links for Twitter/X, LinkedIn, Instagram, and Facebook (use placeholder hrefs); (5) Contact Us — email and phone placeholder; (6) Customer Support — link to FAQ, Help Center, and Report an Issue; (7) Legal — links to Privacy & Legal page and Terms of Service. The footer should be fully responsive and visually cohesive with the app theme.",
+      "files": [
+        "frontend/src/components/layout/AppLayout.tsx",
+        "frontend/src/components/layout/Footer.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
       ],
       "confidence": "high"
     }

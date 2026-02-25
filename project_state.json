@@ -1,27 +1,50 @@
 {
   "schemaVersion": "1.0.0",
   "projectStateVersion": 3,
-  "summary": "Voyello - India's Smart Community Commute Network with advanced AI features including recurring commute engine, ride pods, safety monitoring, transparent pricing, ESG integration, route optimization, corporate transport replacement, subscription model, predictive demand alerts, and hybrid mobility platform. Multiple dashboards required: admin, user, executive, financial, corporate, driver, safety/trust, and advanced AI for route clustering analysis.",
+  "summary": "AVtech branded app with AI commute engine and Ride Pods features. User is iterating on UI/UX changes including homepage cleanup, app download/WhatsApp bot buttons, privacy/legal page, dark/light theme toggle, and a comprehensive footer.",
   "architectural_notes": [
-    "Position as 'India's Smart Community Commute Network' not 'another Uber'",
-    "Build trust through community-based pools (society/college/company/women-only)",
-    "Focus on daily commute intelligence rather than on-demand ride-hailing",
-    "Target corporate transport replacement market (shuttle buses, cab reimbursements)",
-    "Implement subscription model (₹199/month unlimited) instead of per-ride commission",
-    "Integrate ESG reporting for corporate clients",
-    "Use AI for predictive demand forecasting and route optimization",
-    "Hybrid platform approach: carpool + EV + micro-mobility + parking",
-    "Emphasize transparent pricing (no surge) as competitive advantage",
-    "Safety features as primary differentiator in Indian market"
+    "Theme switching (dark/light) should be handled globally via a toggle switch replacing the settings page"
   ],
   "known_issues": [],
   "isFixRequest": false,
   "existing_features": [
     {
-      "id": "feature-update-the-footer-branding-text-in-the-applayout-component-from-powerbuild-by-caffeine-ai-to-avtech",
-      "title": "Update the footer branding text in the AppLayout component from 'powerbuild by caffeine.ai' to 'AVtech'",
+      "id": "feature-remove-the-active-rides-section-from-the-homepage-frontend-src-pages-homepage-tsx-the-authenticated-user-s-active-rides-list-its-skeleton-loading-states-and-any-related-imports-or-query-calls-should-be-stripped-from-the-home-page-ui-the-hero-section-and-feature-highlights-should-remain",
+      "title": "Remove the active rides section from the HomePage (frontend/src/pages/HomePage.tsx). The authenticated user's active rides list, its skeleton loading states, and any related imports or query calls should be stripped from the home page UI. The hero section and feature highlights should remain.",
       "reqIds": [
         "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-two-prominent-call-to-action-buttons-to-the-homepage-hero-section-1-an-download-app-button-styled-with-a-download-icon-that-links-to-a-placeholder-app-store-url-and-2-a-whatsapp-bot-button-with-a-whatsapp-icon-that-opens-a-whatsapp-chat-link-e-g-https-wa-me-placeholder-in-a-new-tab-both-buttons-should-be-visually-distinct-and-placed-prominently-in-the-hero-area",
+      "title": "Add two prominent call-to-action buttons to the HomePage hero section: (1) an 'Download App' button styled with a download icon that links to a placeholder app store URL, and (2) a 'WhatsApp Bot' button with a WhatsApp icon that opens a WhatsApp chat link (e.g., https://wa.me/placeholder) in a new tab. Both buttons should be visually distinct and placed prominently in the hero area.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-new-dedicated-privacy-legal-page-frontend-src-pages-privacylegalpage-tsx-containing-sections-for-privacy-policy-terms-of-service-data-security-cookie-policy-and-legal-disclaimers-register-this-page-as-a-route-e-g-privacy-legal-in-frontend-src-app-tsx-remove-the-legal-information-currently-shown-in-the-settingspage",
+      "title": "Create a new dedicated Privacy & Legal page (frontend/src/pages/PrivacyLegalPage.tsx) containing sections for: Privacy Policy, Terms of Service, Data Security, Cookie Policy, and Legal Disclaimers. Register this page as a route (e.g., /privacy-legal) in frontend/src/App.tsx. Remove the legal information currently shown in the SettingsPage.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-remove-the-settings-page-and-its-route-settings-from-the-application-replace-the-settings-navigation-link-in-applayout-frontend-src-components-layout-applayout-tsx-and-mobile-bottom-navigation-with-a-dark-light-theme-toggle-switch-the-toggle-should-switch-between-the-existing-light-and-dark-css-theme-variables-defined-in-frontend-src-index-css-persisting-the-user-s-preference-to-localstorage",
+      "title": "Remove the Settings page and its route (/settings) from the application. Replace the settings navigation link in AppLayout (frontend/src/components/layout/AppLayout.tsx) and mobile bottom navigation with a dark/light theme toggle switch. The toggle should switch between the existing light and dark CSS theme variables defined in frontend/src/index.css, persisting the user's preference to localStorage.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-replace-the-current-minimal-footer-in-applayout-frontend-src-components-layout-applayout-tsx-with-a-comprehensive-multi-column-footer-containing-the-following-sections-1-company-logo-tagline-and-brief-description-of-avtech-voyello-2-founders-names-and-roles-of-the-founding-team-use-placeholder-names-if-not-specified-3-products-links-to-app-features-such-as-rides-ride-pods-and-commute-planner-4-social-media-icons-and-links-for-twitter-x-linkedin-instagram-and-facebook-use-placeholder-hrefs-5-contact-us-email-and-phone-placeholder-6-customer-support-link-to-faq-help-center-and-report-an-issue-7-legal-links-to-privacy-legal-page-and-terms-of-service-the-footer-should-be-fully-responsive-and-visually-cohesive-with-the-app-theme",
+      "title": "Replace the current minimal footer in AppLayout (frontend/src/components/layout/AppLayout.tsx) with a comprehensive, multi-column footer containing the following sections: (1) Company — logo, tagline, and brief description of AVtech/Voyello; (2) Founders — names and roles of the founding team (use placeholder names if not specified); (3) Products — links to app features such as Rides, Ride Pods, and Commute Planner; (4) Social Media — icons and links for Twitter/X, LinkedIn, Instagram, and Facebook (use placeholder hrefs); (5) Contact Us — email and phone placeholder; (6) Customer Support — link to FAQ, Help Center, and Report an Issue; (7) Legal — links to Privacy & Legal page and Terms of Service. The footer should be fully responsive and visually cohesive with the app theme.",
+      "reqIds": [
+        "REQ-5"
       ],
       "version": 1
     }
@@ -29,120 +52,37 @@
   "new_feature_requests": [
     {
       "id": "AR-1",
-      "summary": "AI Recurring Commute Engine - detect patterns, auto-create weekly carpool groups, suggest Ride Pods, auto-lock commuter teams",
+      "summary": "Remove active rides section from home page interface",
       "reqIds": [],
       "status": "pending"
     },
     {
       "id": "AR-2",
-      "summary": "Ride Pods - society/college/company/women-only closed trust circles",
+      "summary": "Add app download button and WhatsApp bot 'Go To' button",
       "reqIds": [],
       "status": "pending"
     },
     {
       "id": "AR-3",
-      "summary": "AI Safety + Behavior Monitoring - route deviation alerts, driver risk score, night monitoring, silent SOS, audio-trigger emergency detection",
+      "summary": "Create separate page for privacy and legal content",
       "reqIds": [],
       "status": "pending"
     },
     {
       "id": "AR-4",
-      "summary": "Hyper-Transparent Pricing - clear fuel split formula, visible commission, no surge pricing",
+      "summary": "Remove settings page and add dark/light theme toggle switch",
       "reqIds": [],
       "status": "pending"
     },
     {
       "id": "AR-5",
-      "summary": "Sustainability & ESG Integration - carbon saved tracking, tree equivalent calculation, company ESG dashboard, monthly sustainability certificate",
-      "reqIds": [],
-      "status": "pending"
-    },
-    {
-      "id": "AR-6",
-      "summary": "Smart Route Optimization Engine - cluster commuters within 2-3km, dynamic seat reallocation, alternate pickup micro-hubs",
-      "reqIds": [],
-      "status": "pending"
-    },
-    {
-      "id": "AR-7",
-      "summary": "Corporate Transport Replacement Model - target shuttle bus/cab reimbursement companies, show 40% cost reduction",
-      "reqIds": [],
-      "status": "pending"
-    },
-    {
-      "id": "AR-8",
-      "summary": "Subscription Model - ₹199/month unlimited pooling, no commission per ride",
-      "reqIds": [],
-      "status": "pending"
-    },
-    {
-      "id": "AR-9",
-      "summary": "AI Predictive Demand Alerts for Drivers - forecast high-demand routes and passenger searches",
-      "reqIds": [],
-      "status": "pending"
-    },
-    {
-      "id": "AR-10",
-      "summary": "Hybrid Model - combine carpool + EV pooling + micro-mobility + smart parking integration",
-      "reqIds": [],
-      "status": "pending"
-    },
-    {
-      "id": "AR-11",
-      "summary": "Admin Dashboard - administrative control panel",
-      "reqIds": [],
-      "status": "pending"
-    },
-    {
-      "id": "AR-12",
-      "summary": "User Dashboard - passenger interface and controls",
-      "reqIds": [],
-      "status": "pending"
-    },
-    {
-      "id": "AR-13",
-      "summary": "Executive Dashboard - high-level business metrics and KPIs",
-      "reqIds": [],
-      "status": "pending"
-    },
-    {
-      "id": "AR-14",
-      "summary": "Financial Dashboard - revenue, costs, and financial analytics",
-      "reqIds": [],
-      "status": "pending"
-    },
-    {
-      "id": "AR-15",
-      "summary": "Corporate Dashboard - company-specific mobility insights and ESG reports",
-      "reqIds": [],
-      "status": "pending"
-    },
-    {
-      "id": "AR-16",
-      "summary": "Driver Dashboard - driver interface, earnings, and ride management",
-      "reqIds": [],
-      "status": "pending"
-    },
-    {
-      "id": "AR-17",
-      "summary": "Safety and Trust Dashboard - safety metrics, incident tracking, trust scores",
-      "reqIds": [],
-      "status": "pending"
-    },
-    {
-      "id": "AR-18",
-      "summary": "Advanced AI Dashboard for Route Clustering Analysis - AI-driven route optimization and clustering visualization",
-      "reqIds": [],
-      "status": "pending"
-    },
-    {
-      "id": "AR-19",
-      "summary": "Change branding from 'powerbuild by caffeine.ai' to 'AVtech'",
+      "summary": "Add comprehensive footer with social media, contact us, customer support, products info, company info, and founders info",
       "reqIds": [],
       "status": "pending"
     }
   ],
-  "projectName": "Voyello",
+  "gameProjectType": "none",
+  "projectName": "AVtech",
   "clarification_mode": "instant",
   "clarification_rounds": 0
 }

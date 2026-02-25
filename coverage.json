@@ -1,23 +1,79 @@
 {
   "kind": "coverage_report",
   "version": "1.0",
-  "generatedAt": "2026-02-21T17:15:59.494Z",
+  "generatedAt": "2026-02-25T18:42:00.354Z",
   "sources": {
     "buildRequest": true,
     "implementationPlan": true
   },
   "requirements": {
-    "total": 1,
-    "implemented": 1,
+    "total": 5,
+    "implemented": 5,
     "items": [
       {
         "id": "REQ-1",
-        "summary": "Update the footer branding text in the AppLayout component from 'powerbuild by caffeine.ai' to 'AVtech'",
+        "summary": "Remove the active rides section from the HomePage (frontend/src/pages/HomePage.tsx). The authenticated user's active rides list, its skeleton loading states, and any related imports or query calls should be stripped from the home page UI. The hero section and feature highlights should remain.",
         "status": "implemented",
         "plannedFiles": [
+          "frontend/src/pages/HomePage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/HomePage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-2",
+        "summary": "Add two prominent call-to-action buttons to the HomePage hero section: (1) an 'Download App' button styled with a download icon that links to a placeholder app store URL, and (2) a 'WhatsApp Bot' button with a WhatsApp icon that opens a WhatsApp chat link (e.g., https://wa.me/placeholder) in a new tab. Both buttons should be visually distinct and placed prominently in the hero area.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/HomePage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/HomePage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-3",
+        "summary": "Create a new dedicated Privacy & Legal page (frontend/src/pages/PrivacyLegalPage.tsx) containing sections for: Privacy Policy, Terms of Service, Data Security, Cookie Policy, and Legal Disclaimers. Register this page as a route (e.g., /privacy-legal) in frontend/src/App.tsx. Remove the legal information currently shown in the SettingsPage.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/PrivacyLegalPage.tsx",
+          "frontend/src/App.tsx",
+          "frontend/src/pages/SettingsPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/PrivacyLegalPage.tsx",
+          "frontend/src/App.tsx",
+          "frontend/src/pages/SettingsPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-4",
+        "summary": "Remove the Settings page and its route (/settings) from the application. Replace the settings navigation link in AppLayout (frontend/src/components/layout/AppLayout.tsx) and mobile bottom navigation with a dark/light theme toggle switch. The toggle should switch between the existing light and dark CSS theme variables defined in frontend/src/index.css, persisting the user's preference to localStorage.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/ui/ThemeToggle.tsx",
+          "frontend/src/components/layout/AppLayout.tsx",
+          "frontend/src/App.tsx",
+          "frontend/src/pages/SettingsPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/ui/ThemeToggle.tsx",
+          "frontend/src/components/layout/AppLayout.tsx",
+          "frontend/src/App.tsx",
+          "frontend/src/pages/SettingsPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-5",
+        "summary": "Replace the current minimal footer in AppLayout (frontend/src/components/layout/AppLayout.tsx) with a comprehensive, multi-column footer containing the following sections: (1) Company — logo, tagline, and brief description of AVtech/Voyello; (2) Founders — names and roles of the founding team (use placeholder names if not specified); (3) Products — links to app features such as Rides, Ride Pods, and Commute Planner; (4) Social Media — icons and links for Twitter/X, LinkedIn, Instagram, and Facebook (use placeholder hrefs); (5) Contact Us — email and phone placeholder; (6) Customer Support — link to FAQ, Help Center, and Report an Issue; (7) Legal — links to Privacy & Legal page and Terms of Service. The footer should be fully responsive and visually cohesive with the app theme.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/layout/Footer.tsx",
           "frontend/src/components/layout/AppLayout.tsx"
         ],
         "matchedFiles": [
+          "frontend/src/components/layout/Footer.tsx",
           "frontend/src/components/layout/AppLayout.tsx"
         ]
       }
@@ -29,8 +85,14 @@
     "feature_evidence.json",
     "frontend-file-summaries.txt",
     "frontend-implementation-plan.json",
+    "frontend/src/App.tsx",
+    "frontend/src/components/ThemeToggle.tsx",
     "frontend/src/components/layout/AppLayout.tsx",
-    "frontend/src/config.ts",
+    "frontend/src/components/layout/Footer.tsx",
+    "frontend/src/components/ui/ThemeToggle.tsx",
+    "frontend/src/pages/HomePage.tsx",
+    "frontend/src/pages/PrivacyLegalPage.tsx",
+    "frontend/src/pages/SettingsPage.tsx",
     "project_state.json",
     "scratch/component-selection.json",
     "spec.md",

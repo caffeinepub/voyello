@@ -1,15 +1,12 @@
 import { Link } from '@tanstack/react-router';
-import { Car, Shield, DollarSign, Leaf, ArrowRight, MapPin, Calendar } from 'lucide-react';
+import { Car, Shield, DollarSign, Leaf, ArrowRight, Download, MessageCircle } from 'lucide-react';
+import { SiWhatsapp } from 'react-icons/si';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useInternetIdentity } from '../hooks/useInternetIdentity';
-import { useGetDriverActiveRides } from '../features/rides/useRides';
-import { Skeleton } from '@/components/ui/skeleton';
 
 export default function HomePage() {
     const { identity } = useInternetIdentity();
     const isAuthenticated = !!identity;
-    const { data: activeRides, isLoading } = useGetDriverActiveRides();
 
     const features = [
         {
@@ -36,6 +33,7 @@ export default function HomePage() {
 
     return (
         <div className="container py-8 md:py-12 pb-24 md:pb-12">
+            {/* Hero Section */}
             <section className="flex flex-col items-center text-center space-y-6 mb-12">
                 <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight">
                     Welcome to <span className="text-primary">Voyello</span>
@@ -44,7 +42,9 @@ export default function HomePage() {
                     Community-driven carpooling made simple, safe, and sustainable. Share rides, save money, and reduce
                     your carbon footprint.
                 </p>
-                <div className="flex flex-col sm:flex-row gap-4 mt-4">
+
+                {/* Primary CTAs */}
+                <div className="flex flex-col sm:flex-row gap-4 mt-2">
                     <Button asChild size="lg">
                         <Link to="/rides">
                             Find a Ride
@@ -58,64 +58,31 @@ export default function HomePage() {
                         </Link>
                     </Button>
                 </div>
+
+                {/* App Download & WhatsApp Bot */}
+                <div className="flex flex-col sm:flex-row gap-3 mt-2">
+                    <Button
+                        size="lg"
+                        variant="secondary"
+                        className="gap-2"
+                        onClick={() => window.open('#download-app', '_blank')}
+                    >
+                        <Download className="h-5 w-5" />
+                        Download App
+                    </Button>
+                    <Button
+                        size="lg"
+                        variant="outline"
+                        className="gap-2 border-green-600 text-green-700 hover:bg-green-50 dark:text-green-400 dark:border-green-500 dark:hover:bg-green-950"
+                        onClick={() => window.open('https://wa.me/911800000000', '_blank')}
+                    >
+                        <SiWhatsapp className="h-5 w-5" />
+                        WhatsApp Bot
+                    </Button>
+                </div>
             </section>
 
-            {isAuthenticated && (
-                <section className="mb-12">
-                    <Card>
-                        <CardHeader>
-                            <CardTitle>Your Active Rides</CardTitle>
-                            <CardDescription>Manage your upcoming rides and requests</CardDescription>
-                        </CardHeader>
-                        <CardContent>
-                            {isLoading ? (
-                                <div className="space-y-3">
-                                    <Skeleton className="h-20 w-full" />
-                                    <Skeleton className="h-20 w-full" />
-                                </div>
-                            ) : activeRides && activeRides.length > 0 ? (
-                                <div className="space-y-3">
-                                    {activeRides.slice(0, 3).map((ride) => {
-                                        const departureDate = new Date(Number(ride.departureTime) / 1000000);
-                                        return (
-                                            <div
-                                                key={Number(ride.id)}
-                                                className="flex items-center justify-between p-4 rounded-lg border bg-card hover:bg-accent/50 transition-colors"
-                                            >
-                                                <div className="space-y-1">
-                                                    <div className="flex items-center gap-2 font-medium">
-                                                        <MapPin className="h-4 w-4 text-primary" />
-                                                        {ride.route.startLocation} → {ride.route.endLocation}
-                                                    </div>
-                                                    <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                                                        <Calendar className="h-3 w-3" />
-                                                        {departureDate.toLocaleDateString()} at{' '}
-                                                        {departureDate.toLocaleTimeString([], {
-                                                            hour: '2-digit',
-                                                            minute: '2-digit',
-                                                        })}
-                                                    </div>
-                                                </div>
-                                                <Button asChild variant="ghost" size="sm">
-                                                    <Link to="/rides">View Details</Link>
-                                                </Button>
-                                            </div>
-                                        );
-                                    })}
-                                </div>
-                            ) : (
-                                <div className="text-center py-8 text-muted-foreground">
-                                    <p>No active rides yet.</p>
-                                    <Button asChild variant="link" className="mt-2">
-                                        <Link to="/rides">Create your first ride offer</Link>
-                                    </Button>
-                                </div>
-                            )}
-                        </CardContent>
-                    </Card>
-                </section>
-            )}
-
+            {/* Login prompt for unauthenticated users */}
             {!isAuthenticated && (
                 <section className="mb-12 p-8 rounded-lg border-2 border-dashed bg-muted/20 text-center">
                     <h2 className="text-2xl font-semibold mb-2">Ready to get started?</h2>
@@ -128,6 +95,7 @@ export default function HomePage() {
                 </section>
             )}
 
+            {/* Feature Highlights */}
             <section className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
                 {features.map((feature) => {
                     const Icon = feature.icon;

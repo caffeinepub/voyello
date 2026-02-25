@@ -1,6 +1,8 @@
 import { Outlet, Link, useLocation } from '@tanstack/react-router';
-import { Home, Car, User, Settings } from 'lucide-react';
+import { Home, Car, User } from 'lucide-react';
 import AuthControls from '../auth/AuthControls';
+import ThemeToggle from '../ThemeToggle';
+import Footer from './Footer';
 
 export default function AppLayout() {
     const location = useLocation();
@@ -9,7 +11,6 @@ export default function AppLayout() {
         { path: '/', label: 'Home', icon: Home },
         { path: '/rides', label: 'Rides', icon: Car },
         { path: '/profile', label: 'Profile', icon: User },
-        { path: '/settings', label: 'Settings', icon: Settings }
     ];
 
     return (
@@ -20,7 +21,7 @@ export default function AppLayout() {
                         <Car className="h-6 w-6 text-primary" />
                         <span className="text-xl font-bold">Voyello</span>
                     </Link>
-                    <div className="flex items-center gap-6">
+                    <div className="flex items-center gap-4">
                         <nav className="hidden md:flex items-center space-x-6">
                             {navItems.map((item) => {
                                 const Icon = item.icon;
@@ -39,6 +40,7 @@ export default function AppLayout() {
                                 );
                             })}
                         </nav>
+                        <ThemeToggle />
                         <AuthControls />
                     </div>
                 </div>
@@ -48,18 +50,7 @@ export default function AppLayout() {
                 <Outlet />
             </main>
 
-            <footer className="border-t bg-muted/40">
-                <div className="container py-8">
-                    <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
-                        <p className="text-sm text-muted-foreground">
-                            © {new Date().getFullYear()} Voyello. All rights reserved.
-                        </p>
-                        <p className="text-sm text-muted-foreground">
-                            AVtech
-                        </p>
-                    </div>
-                </div>
-            </footer>
+            <Footer />
 
             <nav className="fixed bottom-0 left-0 right-0 z-50 border-t bg-background md:hidden">
                 <div className="flex items-center justify-around">
